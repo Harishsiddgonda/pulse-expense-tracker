@@ -262,7 +262,7 @@ export function validateReceiptAsset(asset: ImagePicker.ImagePickerAsset): strin
 async function request<T>(
   path: string,
   options: RequestInit = {},
-  timeoutMs = 15000,
+  timeoutMs = 45000,
   requiresAuth = true,
 ): Promise<T> {
   await hydrateClientConfig();
@@ -307,14 +307,14 @@ export const api = {
       const local = await checkLocalDbHealth();
       return { ...local, mode: 'local' };
     }
-    const remote = await request<HealthResponse>('/health', {}, 8000, false);
+    const remote = await request<HealthResponse>('/health', {}, 35000, false);
     return { ...remote, mode: 'server' };
   },
   login: async (email: string, password: string): Promise<AuthSession> => {
     const session = await request<AuthSession>(
       '/auth/login',
       { method: 'POST', body: JSON.stringify({ email, password }) },
-      15000,
+      45000,
       false,
     );
     return saveAuthSession(session);
@@ -323,7 +323,7 @@ export const api = {
     const session = await request<AuthSession>(
       '/auth/register',
       { method: 'POST', body: JSON.stringify({ name, email, password }) },
-      15000,
+      45000,
       false,
     );
     return saveAuthSession(session);
