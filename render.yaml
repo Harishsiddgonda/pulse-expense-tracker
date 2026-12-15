@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: pulse-expense-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: pulse-expense-db
+          property: connectionString
+      - key: PGSSL
+        value: "true"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN
+        value: "*"
+      - key: GOOGLE_SHEETS_WEBHOOK_URL
+        sync: false
+      - key: GOOGLE_SHEETS_SECRET
+        sync: false
+
+databases:
+  - name: pulse-expense-db
+    databaseName: pulse_expenses
+    plan: free
+    postgresMajorVersion: "16"
