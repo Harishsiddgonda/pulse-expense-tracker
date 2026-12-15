@@ -1,0 +1,17 @@
+node_modules/
+.expo/
+.test-dist/
+dist/
+build/
+.env
+.env.local
+mobile/.env
+server/.env
+server/uploads/*
+!server/uploads/.gitkeep
+.DS_Store
+*.apk
+*.aab
+*.jks
+*.keystore
+.expo-verify/

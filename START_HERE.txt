@@ -1,0 +1,9 @@
+PULSE EXPENSE TRACKER – OPEN IN GOOGLE ANTIGRAVITY
+
+1. Extract this ZIP file.
+2. Open Google Antigravity.
+3. Choose Open Folder and select the extracted PULSE_Expense_Tracker_Antigravity folder.
+4. Open ANTIGRAVITY_PROMPT.md and ask the Antigravity agent to follow it.
+5. Follow README.md to start PostgreSQL, the Express API and the Expo mobile app.
+
+This project uses PostgreSQL + Express as the data backend. It is not connected to the older Google Sheets deployment.

@@ -1,0 +1,47 @@
+{
+  "expo": {
+    "name": "PULSE Expense Tracker",
+    "slug": "pulse-expense-tracker",
+    "scheme": "pulseexpense",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "plugins": [
+      "expo-router",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow PULSE to attach expense receipts.",
+          "cameraPermission": "Allow PULSE to capture expense receipts."
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ],
+      "expo-sqlite",
+      "expo-secure-store"
+    ],
+    "android": {
+      "package": "com.rsr.pulseexpensetracker",
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
+    },
+    "ios": {
+      "bundleIdentifier": "com.rsr.pulseexpensetracker"
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "928d754a-a1fe-4554-9528-2d4880b2b716"
+      }
+    },
+    "owner": "harish1xyxyxy"
+  }
+}
